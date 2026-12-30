@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b10">
+  <title>AN VR — Spatial Workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage" id="stage">
+    <video id="camera" autoplay playsinline muted></video>
+    <div class="camera-shade"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="AN VR home"><span class="brand-mark">A</span><span>AN <b>VR</b></span></a>
+      <div class="status"><span class="status-dot"></span><span id="statusText">Camera is off</span></div>
+      <button class="icon-button" id="cameraButton">Enable camera</button>
+    </header>
+
+    <section class="welcome" id="welcome">
+      <div class="eyebrow">SPATIAL WORKSPACE · PC PREVIEW</div>
+      <h1>Your space.<br><span>Your windows.</span></h1>
+      <p>Keep your real room in view and arrange floating panels around it.</p>
+      <button class="primary-button" id="startButton">Enable camera <span>↗</span></button>
+      <small>Camera access stays in your browser. Nothing is recorded or uploaded by this demo.</small>
+    </section>
+
+    <section class="desktop" id="desktop" aria-label="Floating workspace">
+      <article class="window" id="mainWindow">
+        <div class="window-bar" id="mainWindowBar">
+          <div class="window-title"><span class="window-symbol">◈</span> AN VR · Welcome</div>
+          <div class="window-actions">
+            <button class="window-action" id="minimizeButton" aria-label="Minimize">−</button>
+            <button class="window-action" id="maximizeButton" aria-label="Maximize">□</button>
+            <button class="window-action close" id="closeButton" aria-label="Close">×</button>
+          </div>
+        </div>
+        <div class="window-content">
+          <div class="panel-kicker">YOUR FIRST SPACE</div>
+          <h2>Welcome to AN VR</h2>
+          <p>This is your first floating panel. Move it around the camera view and create more panels from the dock.</p>
+          <div class="demo-card"><span class="demo-icon">✦</span><div><b>Spatial workspace</b><small>Browser prototype · Phase 1</small></div><span class="live-tag">READY</span></div>
+        </div>
+      </article>
+    </section>
+
+    <nav class="dock" aria-label="Create panels">
+      <button class="dock-item active" id="homeButton"><span>⌂</span><small>Home</small></button>
+      <button class="dock-item" data-create="Notes"><span>▤</span><small>Notes</small></button>
+      <button class="dock-item" data-create="Browser"><span>◎</span><small>Browser</small></button>
+      <button class="dock-item" data-create="Clock"><span>◷</span><small>Clock</small></button>
+      <button class="dock-item" id="resetButton"><span>⟲</span><small>Reset</small></button>
+    </nav>
+    <div class="hint" id="hint">Drag a panel by its top bar</div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
